@@ -1,0 +1,13 @@
+services:
+  web-widget:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_LIVEKIT_URL=${VITE_LIVEKIT_URL}
+    ports:
+      - "3001:80"
+    env_file:
+      - .env
+    restart: unless-stopped
